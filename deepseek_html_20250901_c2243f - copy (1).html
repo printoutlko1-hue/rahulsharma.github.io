@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucknow Print - PVC Card Printing Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5276;
+            --secondary: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .header-top-inner {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+        }
+        
+        .btn-admin {
+            background-color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .btn-admin:hover {
+            background-color: #14425c;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Admin Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary);
+        }
+        
+        .close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .close:hover {
+            color: var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.2);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .orders-table th, .orders-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .orders-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+        
+        .orders-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .status-processing {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .status-dispatched {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .status-delivered {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-right: 5px;
+        }
+        
+        .btn-edit {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .orders-table {
+                font-size: 14px;
+            }
+            
+            .orders-table th, .orders-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container header-top-inner">
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@lucknowprint.com</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1>Lucknow <span>Print</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="#" class="btn">Get Quote</a>
+                <a href="#" class="btn btn-admin" id="adminLoginBtn">Admin Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Premium PVC Card Printing Services in Lucknow</h2>
+            <p>We provide high-quality PVC card printing services including ID cards, membership cards, access cards, and more with quick turnaround time and competitive pricing.</p>
+            <a href="#" class="btn">View Our Products</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="container">
+        <div class="section-title">
+            <h2>Our Products</h2>
+        </div>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1586074038262-9f6a7d3f6f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="service-content">
+                    <h3>ID Cards</h3>
+                    <p>High-quality identification cards for employees, students, and institutions with customizable designs and security features.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="service-content">
+                    <h3>Membership Cards</h3>
+                    <p>Durable and attractive membership cards for clubs, gyms, libraries, and loyalty programs with magnetic stripes or barcodes.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1586074299757-31a5779332d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="service-content">
+                    <h3>Access Cards</h3>
+                    <p>Secure access control cards with RFID technology for enhanced security in offices, hotels, and restricted areas.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter admin username" value="admin">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" value="password">
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <p style="margin-top: 15px; font-size: 14px;">
+                    Demo Login: admin / password
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="container admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Order Management System</h2>
+            <a href="#" class="btn" id="logoutBtn">Logout</a>
+        </div>
+        
+        <div class="admin-tabs">
+            <div class="admin-tab active" data-tab="all">All Orders</div>
+            <div class="admin-tab" data-tab="pending">Pending</div>
+            <div class="admin-tab" data-tab="processing">Processing</div>
+            <div class="admin-tab" data-tab="dispatched">Dispatched</div>
+            <div class="admin-tab" data-tab="delivered">Delivered</div>
+        </div>
+        
+        <div class="admin-content">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-status="pending">
+                        <td>#ORD-1001</td>
+                        <td>Rahul Sharma</td>
+                        <td>ID Cards</td>
+                        <td>100 pcs</td>
+                        <td>2023-10-15</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn btn-edit">Update</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-status="processing">
+                        <td>#ORD-1002</td>
+                        <td>Priya Singh</td>
+                        <td>Membership Cards</td>
+                        <td>50 pcs</td>
+                        <td>2023-10-16</td>
+                        <td><span class="status-badge status-processing">Processing</span></td>
+                        <td>
+                            <button class="action-btn btn-edit">Update</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-status="dispatched">
+                        <td>#ORD-1003</td>
+                        <td>Tech Solutions Inc.</td>
+                        <td>Access Cards</td>
+                        <td>200 pcs</td>
+                        <td>2023-10-14</td>
+                        <td><span class="status-badge status-dispatched">Dispatched</span></td>
+                        <td>
+                            <button class="action-btn btn-edit">Update</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-status="delivered">
+                        <td>#ORD-1004</td>
+                        <td>City Hospital</td>
+                        <td>ID Cards</td>
+                        <td>150 pcs</td>
+                        <td>2023-10-12</td>
+                        <td><span class="status-badge status-delivered">Delivered</span></td>
+                        <td>
+                            <button class="action-btn btn-edit">Update</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-status="pending">
+                        <td>#ORD-1005</td>
+                        <td>Lucknow University</td>
+                        <td>ID Cards</td>
+                        <td>500 pcs</td>
+                        <td>2023-10-17</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn btn-edit">Update</button>
+                            <button class="action-btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Process</h2>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Place Order</h3>
+                    <p>Share your requirements or discuss with our experts to finalize your order.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-pencil-alt"></i>
+                    <h3>Design & Proof</h3>
+                    <p>We create a design proof and share it with you for approval before printing.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-print"></i>
+                    <h3>Printing</h3>
+                    <p>Once approved, we print your cards using high-quality materials and technology.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-truck"></i>
+                    <h3>Delivery</h3>
+                    <p>We deliver the finished products to your doorstep within the promised timeframe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Your PVC Cards Printed?</h2>
+            <p>Contact us today for a free quote and consultation</p>
+            <a href="#" class="btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Lucknow Print</h3>
+                    <p>Premium PVC card printing services in Lucknow. We provide high-quality printing solutions for all your card needs.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Products</h3>
+                    <ul>
+                        <li><a href="#">ID Cards</a></li>
+                        <li><a href="#">Membership Cards</a></li>
+                        <li><a href="#">Access Cards</a></li>
+                        <li><a href="#">Business Cards</a></li>
+                        <li><a href="#">Custom Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Printing Nagar, Lucknow, UP</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@lucknowprint.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lucknow Print. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Admin Panel Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminModal = document.getElementById('adminModal');
+            const adminPanel = document.getElementById('adminPanel');
+            const closeModal = document.querySelector('.close');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginForm = document.getElementById('adminLoginForm');
+            const adminTabs = document.querySelectorAll('.admin-tab');
+            const orderRows = document.querySelectorAll('.orders-table tbody tr');
+            
+            // Open modal when admin login button is clicked
+            adminLoginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminModal.style.display = 'flex';
+            });
+            
+            // Close modal when X is clicked
+            closeModal.addEventListener('click', function() {
+                adminModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside the modal content
+            window.addEventListener('click', function(e) {
+                if (e.target === adminModal) {
+                    adminModal.style.display = 'none';
+                }
+            });
+            
+            // Handle login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple authentication (in real application, this would be server-side)
+                if (username === 'admin' && password === 'password') {
+                    adminModal.style.display = 'none';
+                    adminPanel.style.display = 'block';
+                    // Scroll to admin panel
+                    adminPanel.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('Invalid credentials. Please try again.\n\nUse: admin / password');
+                }
+            });
+            
+            // Handle logout
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminPanel.style.display = 'none';
+                alert('You have been logged out successfully.');
+            });
+            
+            // Tab functionality
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    adminTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const status = this.getAttribute('data-tab');
+                    
+                    // Filter orders based on status
+                    orderRows.forEach(row => {
+                        if (status === 'all') {
+                            row.style.display = 'table-row';
+                        } else if (row.getAttribute('data-status') === status) {
+                            row.style.display = 'table-row';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Order status update functionality
+            const updateButtons = document.querySelectorAll('.btn-edit');
+            updateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.closest('tr').querySelector('td:first-child').textContent;
+                    const currentStatus = this.closest('tr').querySelector('.status-badge').textContent;
+                    
+                    // In a real application, this would open a modal to update status
+                    const newStatus = prompt(`Update status for ${orderId}\nCurrent status: ${currentStatus}\n\nEnter new status (pending, processing, dispatched, delivered):`, currentStatus.toLowerCase());
+                    
+                    if (newStatus) {
+                        // Update the status badge
+                        const statusBadge = this.closest('tr').querySelector('.status-badge');
+                        statusBadge.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+                        statusBadge.className = 'status-badge status-' + newStatus;
+                        
+                        // Update the data-status attribute
+                        this.closest('tr').setAttribute('data-status', newStatus);
+                        
+                        alert(`Order ${orderId} status updated to ${newStatus}`);
+                    }
+                });
+            });
+            
+            // Order deletion functionality
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.closest('tr').querySelector('td:first-child').textContent;
+                    
+                    if (confirm(`Are you sure you want to delete order ${orderId}?`)) {
+                        // In a real application, this would send a delete request to the server
+                        this.closest('tr').remove();
+                        alert(`Order ${orderId} has been deleted.`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
